@@ -115,9 +115,10 @@ time setup its documentation describes. Without it:
 - **A blind cross review before every pull request**: `make cross-review`
   has the other vendor's agent (Codex for Claude's work, Claude for Codex's)
   review the branch with no agent instructions or memory loaded, in rounds
-  until it finds nothing new. [AGENTS.md](AGENTS.md) has the flow and
-  [scripts/cross-review.sh](scripts/cross-review.sh) the details; `make test`
-  runs its tests, which the pre-commit hooks run too.
+  until it finds nothing new. [AGENTS.md](AGENTS.md) has the flow; the
+  `cross-review` hook from
+  [pre-commit-checklists](https://github.com/ivan-pinatti-labs/pre-commit-checklists)
+  does the work.
 - **Issue and pull request templates**, a stale-issue policy, a
   `CODEOWNERS` file, and a `FUNDING.yml`, all under
   [.github/](.github/).
@@ -130,8 +131,7 @@ time setup its documentation describes. Without it:
 
 This repository is meant to be generic and language-agnostic, so it does
 not bake in any one project type's tooling: no language-specific linter
-configuration, no build system, no test runner beyond the plain bash one for
-its own script (`make test`), no Renovate manager beyond
+configuration, no build system, no test runner, no Renovate manager beyond
 `github-actions`, `pre-commit` and `dockerfile`, and no `dependabot.yml`
 ecosystem beyond `pre-commit` and `github-actions` (both present but
 disabled; see "What you get" above). Once you know what the new project is
