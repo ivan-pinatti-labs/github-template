@@ -37,7 +37,7 @@ repos:
     # Bump this to whatever https://github.com/ivan-pinatti-labs/pre-commit-checklists/releases
     # lists as latest; see that library's docs/versioning.md for what the
     # pin means and how a bump can change hook behavior.
-    rev: v3.7.6
+    rev: v3.8.0
     hooks:
       # Large-file/merge-conflict/line-ending hygiene, safe on any repo.
       - id: checklist-basic
@@ -161,11 +161,17 @@ repos:
 
       # check-executables-have-shebangs, check-shebang-scripts-are-executable,
       # shellcheck --severity=error, shfmt --indent 2 --write. Scoped to
-      # scripts/ and tests/, where the shell lives: scripts/cross-review.sh
-      # and its tests. Widen it as the new repository adds shell elsewhere.
+      # scripts/ and tests/, where a repository created from this template
+      # keeps its shell; there is none here yet, so it does nothing until
+      # there is. Widen it as the new repository adds shell elsewhere.
       - id: checklist-dev-shell
         files: ^(scripts|tests)/
         stages: [pre-commit]
+
+      # The blind cross review (AGENTS.md, "Review before a pull request"):
+      # `make cross-review`. Its manifest pins it to the manual stage, so no
+      # commit runs it.
+      - id: cross-review
 
   # CITATION.cff is the one file here that no checklist reaches. It is YAML,
   # but `identify` tags it only `text`, since the tag comes from the extension
@@ -187,19 +193,6 @@ repos:
         name: yamllint (CITATION.cff)
         files: ^CITATION\.cff$
         types: [text]
-        stages: [pre-commit]
-
-  # The tests under tests/ (make test), whenever a script or a test changes.
-  # Plain bash and git, so they run wherever the hooks do, CI's Pre-commit
-  # job included, and need no required check of their own.
-  - repo: local
-    hooks:
-      - id: shell-tests
-        name: Shell tests (tests/*.test.sh)
-        language: system
-        entry: make test
-        files: ^(scripts|tests)/
-        pass_filenames: false
         stages: [pre-commit]
 
   # The other half of that check, commented out because it cannot pass here.

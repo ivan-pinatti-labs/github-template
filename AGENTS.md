@@ -134,8 +134,8 @@ from two different vendors, and then CodeRabbit's once it is marked ready:
    the user running it can, so where that matters, run it as a user or in a
    container holding nothing private.
 3. **Answer every finding.** Fix it and commit, or decline it with the
-   reason in `.cross-review/<branch>/declined.md` (in the main checkout,
-   shared by every worktree, gitignored). Run `make cross-review` again, and
+   reason in `.cross-review/<branch>/declined.md` (by default in the main
+   checkout, shared by every worktree, gitignored). Run `make cross-review` again, and
    repeat until a round ends `VERDICT: CLEAN`. Later rounds see
    `declined.md`, reasons included. After `REVIEW_MAX_ROUNDS` rounds
    (default 3), clean or not, it stops, and whatever is still open goes to a
@@ -146,8 +146,11 @@ from two different vendors, and then CodeRabbit's once it is marked ready:
 Model and effort are set explicitly to keep token use bounded:
 `CODEX_EFFORT` (default `medium`), `CODEX_MODEL` (default: the Codex
 config's), `CLAUDE_REVIEW_MODEL` (default `opus`) and `CLAUDE_REVIEW_EFFORT`
-(default `medium`). Raise the effort for a risky change.
-`scripts/cross-review.sh` documents the rest, exit statuses included.
+(default `medium`). Raise the effort for a risky change. `make
+cross-review` runs the `cross-review` hook from
+[pre-commit-checklists](https://github.com/ivan-pinatti-labs/pre-commit-checklists)
+(its `docs/hook-catalogue.md`), whose `scripts/cross-review.sh` documents
+the rest, exit statuses included.
 
 ### Commits and pull requests
 
