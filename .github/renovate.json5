@@ -33,7 +33,7 @@
   // stopped seeing your dependencies" look identical, and the dashboard is
   // the only place Renovate reports detection errors and rate-limited
   // updates.
-  dependencyDashboard: true,
+  dependencyDashboard: { enabled: true },
 
   timezone: "America/Toronto",
 
